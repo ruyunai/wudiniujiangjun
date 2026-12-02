@@ -1,0 +1,1975 @@
+{
+  "title": "ProductReel AI 产品宣传视频工作台",
+  "brief": "面向电商卖家的 AI 产品宣传视频制作前端，包含上传、S1 质量检查、S2 浅色底参考图、S3 多角度视图、S4 产品信息、S5 六种风格、S6 成片生成预览与下载的完整六阶段流程。",
+  "frame": "phone",
+  "platform": "web",
+  "paletteKey": "purple",
+  "theme": {
+    "dark": false,
+    "bothModes": true,
+    "contrast": "standard",
+    "shape": "rounded",
+    "font": "roboto",
+    "emphasized": true,
+    "motion": "expressive"
+  },
+  "frames": [
+    {
+      "id": "upload",
+      "name": "上传产品图",
+      "x": 0,
+      "y": 0,
+      "note": "用户上传产品原图，系统自动进入质量检查。"
+    },
+    {
+      "id": "s1-reject",
+      "name": "S1 图片未通过",
+      "x": 492,
+      "y": 0,
+      "note": "物理指标不达标时展示具体数值和拍摄建议，允许重新上传。"
+    },
+    {
+      "id": "s1-review",
+      "name": "S1 检查有风险",
+      "x": 984,
+      "y": 0,
+      "note": "语义检查发现轻微问题时展示风险，用户确认风险或重新上传。"
+    },
+    {
+      "id": "s1-accept",
+      "name": "S1 检查通过",
+      "x": 1476,
+      "y": 0,
+      "note": "展示四项物理指标和语义检查结论，用户确认后进入 S2。"
+    },
+    {
+      "id": "s2-reference",
+      "name": "S2 浅色底参考图",
+      "x": 1968,
+      "y": 0,
+      "note": "对比原图和浅色底参考图，用户接受或重新上传。"
+    },
+    {
+      "id": "s3-angles",
+      "name": "S3 多角度视图",
+      "x": 2460,
+      "y": 0,
+      "note": "预览一张多角度合成图，允许重新生成、跳过或确认。"
+    },
+    {
+      "id": "s4-info",
+      "name": "S4 产品信息",
+      "x": 2952,
+      "y": 0,
+      "note": "填写产品名称、材质、功能、人群、卖点和禁止主张，可 AI 填写或跳过。"
+    },
+    {
+      "id": "s5-style",
+      "name": "S5 风格选择",
+      "x": 3444,
+      "y": 0,
+      "note": "从六种预设视频风格中选择一种并进入生成。"
+    },
+    {
+      "id": "s6-generating",
+      "name": "S6 正在生成",
+      "x": 3936,
+      "y": 0,
+      "note": "展示 30 秒视频生成进度、预计耗时和 Fallback 说明。"
+    },
+    {
+      "id": "s6-preview",
+      "name": "S6 成片预览",
+      "x": 4428,
+      "y": 0,
+      "note": "预览成片，标记问题片段，重生成片段、更换风格或确认下载。"
+    },
+    {
+      "id": "s6-delivery",
+      "name": "S6 下载成片",
+      "x": 4920,
+      "y": 0,
+      "note": "交付横竖版 MP4、封面帧和字幕文件。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "upload-bar",
+      "x": 0,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "upload-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 上传产品图",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "upload-progress",
+      "x": 16,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "upload-step",
+          "kind": "text",
+          "label": "第 1 步 / 共 6 步 · 上传产品图",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "upload-image",
+      "x": 16,
+      "y": 150,
+      "axis": "x",
+      "items": [
+        {
+          "id": "upload-placeholder",
+          "kind": "image",
+          "label": "",
+          "icon": "add_photo_alternate",
+          "variant": "filled",
+          "size": 380,
+          "note": "点击选择一张产品原图。"
+        }
+      ]
+    },
+    {
+      "id": "upload-heading",
+      "x": 16,
+      "y": 552,
+      "axis": "x",
+      "items": [
+        {
+          "id": "upload-heading-text",
+          "kind": "text",
+          "label": "上传一张清晰的产品照片",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "upload-hint",
+      "x": 16,
+      "y": 596,
+      "axis": "x",
+      "items": [
+        {
+          "id": "upload-hint-text",
+          "kind": "text",
+          "label": "支持 JPG、PNG · 最短边至少 640px",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "upload-tip",
+      "x": 16,
+      "y": 646,
+      "axis": "x",
+      "items": [
+        {
+          "id": "upload-tip-card",
+          "kind": "card",
+          "label": "上传后自动检查",
+          "supporting": "检查清晰度、亮度、主体占比和分辨率，通过后进入参考图生成。",
+          "icon": "verified",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 76
+        }
+      ]
+    },
+    {
+      "id": "upload-action",
+      "x": 16,
+      "y": 752,
+      "axis": "x",
+      "items": [
+        {
+          "id": "upload-button",
+          "kind": "button",
+          "label": "选择产品图片",
+          "icon": "upload",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s1-accept",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-reject-bar",
+      "x": 492,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-reject-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 图片未通过",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "upload",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-reject-progress",
+      "x": 508,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-reject-step",
+          "kind": "text",
+          "label": "第 1 步 / 共 6 步 · 质量检查",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s1-reject-heading",
+      "x": 508,
+      "y": 142,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-reject-heading-text",
+          "kind": "text",
+          "label": "图片需要调整后重新上传",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s1-reject-metrics",
+      "x": 508,
+      "y": 194,
+      "axis": "y",
+      "items": [
+        {
+          "id": "s1-reject-sharpness",
+          "kind": "listItem",
+          "label": "清晰度",
+          "supporting": "当前锐度 86.4 · 要求 ≥ 120",
+          "icon": "blur_on",
+          "variant": "filled"
+        },
+        {
+          "id": "s1-reject-brightness",
+          "kind": "listItem",
+          "label": "亮度",
+          "supporting": "当前亮度均值 58 · 要求 90–220",
+          "icon": "brightness_6",
+          "variant": "filled"
+        },
+        {
+          "id": "s1-reject-ratio",
+          "kind": "listItem",
+          "label": "主体占比",
+          "supporting": "当前 18% · 要求 ≥ 30%",
+          "icon": "crop_free",
+          "variant": "filled"
+        },
+        {
+          "id": "s1-reject-resolution",
+          "kind": "listItem",
+          "label": "分辨率",
+          "supporting": "当前最短边 512px · 要求 ≥ 640px",
+          "icon": "photo_size_select_large",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "s1-reject-tip",
+      "x": 508,
+      "y": 506,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-reject-tip-card",
+          "kind": "card",
+          "label": "拍摄建议",
+          "supporting": "在光线充足处固定手机重拍，避免手抖；使用原相机拍摄，让产品占据画面 1/3 以上。",
+          "icon": "photo_camera",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 146
+        }
+      ]
+    },
+    {
+      "id": "s1-reject-credit",
+      "x": 508,
+      "y": 678,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-reject-credit-text",
+          "kind": "text",
+          "label": "本次检查未调用模型，不消耗积分。",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s1-reject-action",
+      "x": 508,
+      "y": 752,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-reject-button",
+          "kind": "button",
+          "label": "重新上传",
+          "icon": "upload",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "upload",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-review-bar",
+      "x": 984,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 检查有风险",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "upload",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-review-progress",
+      "x": 1000,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-step",
+          "kind": "text",
+          "label": "第 1 步 / 共 6 步 · 质量检查",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s1-review-heading",
+      "x": 1000,
+      "y": 142,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-heading-text",
+          "kind": "text",
+          "label": "检测到轻微问题",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s1-review-issues",
+      "x": 1000,
+      "y": 194,
+      "axis": "y",
+      "items": [
+        {
+          "id": "s1-review-issue-1",
+          "kind": "listItem",
+          "label": "产品边缘有轻微反光",
+          "supporting": "可能影响成片中的材质表现",
+          "icon": "warning",
+          "variant": "filled"
+        },
+        {
+          "id": "s1-review-issue-2",
+          "kind": "listItem",
+          "label": "背景有少量杂物",
+          "supporting": "可能进入视频画面",
+          "icon": "warning",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "s1-review-risk",
+      "x": 1000,
+      "y": 364,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-risk-card",
+          "kind": "card",
+          "label": "风险说明",
+          "supporting": "继续生成可能影响成片质量。你可以重新上传，或确认风险后继续。",
+          "icon": "info",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 112
+        }
+      ]
+    },
+    {
+      "id": "s1-review-ack",
+      "x": 1000,
+      "y": 506,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-checkbox",
+          "kind": "checkbox",
+          "label": "我已了解以上风险",
+          "icon": null,
+          "variant": "filled",
+          "checked": false,
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "s1-review-continue",
+      "x": 1000,
+      "y": 596,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-continue-button",
+          "kind": "button",
+          "label": "仍要继续（将标注风险）",
+          "icon": "arrow_forward",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s2-reference",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-review-reupload",
+      "x": 1000,
+      "y": 668,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-reupload-button",
+          "kind": "button",
+          "label": "重新上传",
+          "icon": "upload",
+          "variant": "outlined",
+          "size": 380,
+          "action": {
+            "to": "upload",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-review-credit",
+      "x": 1000,
+      "y": 752,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-review-credit-text",
+          "kind": "text",
+          "label": "语义检查消耗 1 积分",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s1-accept-bar",
+      "x": 1476,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-accept-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 图片检查通过",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "upload",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-accept-progress",
+      "x": 1492,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-accept-step",
+          "kind": "text",
+          "label": "第 1 步 / 共 6 步 · 质量检查",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s1-accept-heading",
+      "x": 1492,
+      "y": 142,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-accept-heading-text",
+          "kind": "text",
+          "label": "图片检查通过",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s1-accept-metrics",
+      "x": 1492,
+      "y": 194,
+      "axis": "y",
+      "items": [
+        {
+          "id": "s1-accept-sharpness",
+          "kind": "listItem",
+          "label": "清晰度",
+          "supporting": "锐度 268.7 · 符合要求",
+          "icon": "check_circle",
+          "variant": "filled"
+        },
+        {
+          "id": "s1-accept-brightness",
+          "kind": "listItem",
+          "label": "亮度",
+          "supporting": "亮度均值 156 · 符合要求",
+          "icon": "check_circle",
+          "variant": "filled"
+        },
+        {
+          "id": "s1-accept-ratio",
+          "kind": "listItem",
+          "label": "主体占比",
+          "supporting": "主体占比 46% · 符合要求",
+          "icon": "check_circle",
+          "variant": "filled"
+        },
+        {
+          "id": "s1-accept-resolution",
+          "kind": "listItem",
+          "label": "分辨率",
+          "supporting": "最短边 1440px · 符合要求",
+          "icon": "check_circle",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "s1-accept-summary",
+      "x": 1492,
+      "y": 506,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-accept-summary-card",
+          "kind": "card",
+          "label": "语义检查结论",
+          "supporting": "单一产品主体，无遮挡，主体无覆盖水印，曝光正常。",
+          "icon": "verified",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 112
+        }
+      ]
+    },
+    {
+      "id": "s1-accept-action",
+      "x": 1492,
+      "y": 676,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-accept-button",
+          "kind": "button",
+          "label": "确认，生成参考图",
+          "icon": "arrow_forward",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s2-reference",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-accept-credit",
+      "x": 1492,
+      "y": 756,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s1-accept-credit-text",
+          "kind": "text",
+          "label": "语义检查 1 积分 · 物理检查 0 积分",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s2-bar",
+      "x": 1968,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 浅色底参考图",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "s1-accept",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-progress",
+      "x": 1984,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-step",
+          "kind": "text",
+          "label": "第 2 步 / 共 6 步 · 确认参考图",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s2-heading",
+      "x": 1984,
+      "y": 142,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-heading-text",
+          "kind": "text",
+          "label": "确认浅色底参考图",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s2-images",
+      "x": 1984,
+      "y": 194,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-original-image",
+          "kind": "image",
+          "label": "",
+          "icon": "photo_camera",
+          "variant": "filled",
+          "size": 182
+        },
+        {
+          "id": "s2-reference-image",
+          "kind": "image",
+          "label": "",
+          "icon": "image",
+          "variant": "filled",
+          "size": 182
+        }
+      ]
+    },
+    {
+      "id": "s2-image-labels",
+      "x": 1984,
+      "y": 392,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-original-label",
+          "kind": "text",
+          "label": "原图",
+          "icon": null,
+          "variant": "filled",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "id": "s2-reference-label",
+          "kind": "text",
+          "label": "浅色底参考图",
+          "icon": null,
+          "variant": "filled",
+          "size": 16,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s2-info",
+      "x": 1984,
+      "y": 446,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-info-card",
+          "kind": "card",
+          "label": "背景：浅灰 #F2F2F2",
+          "supporting": "保持产品形状、比例、颜色、材质纹理和 Logo 位置不变。",
+          "icon": "palette",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 118
+        }
+      ]
+    },
+    {
+      "id": "s2-degraded",
+      "x": 1984,
+      "y": 586,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-degraded-text",
+          "kind": "text",
+          "label": "生成失败时将退回原图，并退还本阶段积分。",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s2-actions",
+      "x": 1984,
+      "y": 660,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-accept-button",
+          "kind": "button",
+          "label": "接受此参考图",
+          "icon": "check",
+          "variant": "filled",
+          "size": 182,
+          "action": {
+            "to": "s3-angles",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "s2-reupload-button",
+          "kind": "button",
+          "label": "重新上传原图",
+          "icon": "upload",
+          "variant": "outlined",
+          "size": 182,
+          "action": {
+            "to": "upload",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-credit",
+      "x": 1984,
+      "y": 752,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s2-credit-text",
+          "kind": "text",
+          "label": "本阶段消耗 2 积分",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s3-bar",
+      "x": 2460,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 多角度视图",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "s2-reference",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-progress",
+      "x": 2476,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-step",
+          "kind": "text",
+          "label": "第 3 步 / 共 6 步 · 确认多角度视图",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s3-heading",
+      "x": 2476,
+      "y": 142,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-heading-text",
+          "kind": "text",
+          "label": "确认多角度视图",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s3-image",
+      "x": 2476,
+      "y": 188,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-multi-angle-image",
+          "kind": "image",
+          "label": "",
+          "icon": "view_carousel",
+          "variant": "filled",
+          "size": 380,
+          "note": "一张图内并列展示正面、侧面、背面和俯视角度。"
+        }
+      ]
+    },
+    {
+      "id": "s3-angle-chips",
+      "x": 2476,
+      "y": 586,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-angle-front",
+          "kind": "chip",
+          "label": "正面",
+          "icon": null,
+          "variant": "filled"
+        },
+        {
+          "id": "s3-angle-side",
+          "kind": "chip",
+          "label": "侧面",
+          "icon": null,
+          "variant": "filled"
+        },
+        {
+          "id": "s3-angle-back",
+          "kind": "chip",
+          "label": "背面",
+          "icon": null,
+          "variant": "filled"
+        },
+        {
+          "id": "s3-angle-top",
+          "kind": "chip",
+          "label": "俯视",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "s3-info",
+      "x": 2476,
+      "y": 638,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-info-card",
+          "kind": "card",
+          "label": "请确认产品外观一致",
+          "supporting": "不满意可整张重新生成；跳过后面视频将围绕正面视角呈现。",
+          "icon": "visibility",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 76
+        }
+      ]
+    },
+    {
+      "id": "s3-secondary-actions",
+      "x": 2476,
+      "y": 732,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-regenerate-button",
+          "kind": "button",
+          "label": "重新生成（1 积分）",
+          "icon": "refresh",
+          "variant": "outlined",
+          "size": 182,
+          "action": {
+            "to": "s3-angles",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "s3-skip-button",
+          "kind": "button",
+          "label": "跳过",
+          "icon": "skip_next",
+          "variant": "text",
+          "size": 182,
+          "action": {
+            "to": "s4-info",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-primary-action",
+      "x": 2476,
+      "y": 800,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s3-confirm-button",
+          "kind": "button",
+          "label": "确认，继续",
+          "icon": "arrow_forward",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s4-info",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-bar",
+      "x": 2952,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 产品信息",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "s3-angles",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-progress",
+      "x": 2968,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-step",
+          "kind": "text",
+          "label": "第 4 步 / 共 6 步 · 填写产品信息",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s4-heading",
+      "x": 2968,
+      "y": 138,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-heading-text",
+          "kind": "text",
+          "label": "填写产品信息",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s4-hint",
+      "x": 2968,
+      "y": 178,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-hint-text",
+          "kind": "text",
+          "label": "AI 仅根据产品名称和图片可观察特征填写。",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s4-form",
+      "x": 2968,
+      "y": 218,
+      "axis": "y",
+      "items": [
+        {
+          "id": "s4-product-name",
+          "kind": "textField",
+          "label": "产品名称",
+          "supporting": "例如：便携式蓝牙音箱",
+          "icon": "label",
+          "variant": "outlined"
+        },
+        {
+          "id": "s4-material",
+          "kind": "textField",
+          "label": "材质",
+          "supporting": "例如：铝合金 / 硅胶",
+          "icon": "texture",
+          "variant": "outlined"
+        },
+        {
+          "id": "s4-function",
+          "kind": "textField",
+          "label": "核心功能",
+          "supporting": "用一句话说明产品用途",
+          "icon": "bolt",
+          "variant": "outlined"
+        },
+        {
+          "id": "s4-audience",
+          "kind": "textField",
+          "label": "目标人群",
+          "supporting": "例如：通勤上班族",
+          "icon": "group",
+          "variant": "outlined"
+        },
+        {
+          "id": "s4-selling-points",
+          "kind": "textField",
+          "label": "核心卖点",
+          "supporting": "逐条增删，将作为字幕短句来源",
+          "icon": "star",
+          "variant": "outlined"
+        },
+        {
+          "id": "s4-forbidden",
+          "kind": "textField",
+          "label": "禁止出现的主张",
+          "supporting": "例如：绝不夸大功效",
+          "icon": "block",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "s4-ai-action",
+      "x": 2968,
+      "y": 616,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-ai-button",
+          "kind": "button",
+          "label": "AI 一键填写（1 积分）",
+          "icon": "auto_awesome",
+          "variant": "tonal",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "s4-confirm-action",
+      "x": 2968,
+      "y": 688,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-confirm-button",
+          "kind": "button",
+          "label": "确认并继续",
+          "icon": "arrow_forward",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s5-style",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-skip-action",
+      "x": 2968,
+      "y": 760,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-skip-button",
+          "kind": "button",
+          "label": "确认跳过（不填信息）",
+          "icon": "skip_next",
+          "variant": "outlined",
+          "size": 380,
+          "action": {
+            "to": "s5-style",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-skip-hint",
+      "x": 2968,
+      "y": 838,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s4-skip-hint-text",
+          "kind": "text",
+          "label": "跳过后本次成片不含字幕。",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s5-bar",
+      "x": 3444,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 选择视频风格",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "s4-info",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-progress",
+      "x": 3460,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-step",
+          "kind": "text",
+          "label": "第 5 步 / 共 6 步 · 选择视频风格",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s5-heading",
+      "x": 3460,
+      "y": 138,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-heading-text",
+          "kind": "text",
+          "label": "选择视频风格",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s5-style-row-1",
+      "x": 3460,
+      "y": 184,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-minimal",
+          "kind": "card",
+          "label": "极简留白",
+          "supporting": "静态机位 · 柔光棚拍 · 产品特写",
+          "icon": "space_dashboard",
+          "variant": "filled",
+          "noImage": true,
+          "size": 182,
+          "size2": 132,
+          "action": {
+            "to": "s6-generating",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "s5-lifestyle",
+          "kind": "card",
+          "label": "生活方式",
+          "supporting": "手持跟随 · 自然光 · 场景交替",
+          "icon": "home",
+          "variant": "filled",
+          "noImage": true,
+          "size": 182,
+          "size2": 132,
+          "action": {
+            "to": "s6-generating",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-style-row-2",
+      "x": 3460,
+      "y": 332,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-tech",
+          "kind": "card",
+          "label": "科技动效",
+          "supporting": "快速切换 · 冷光高对比 · 参数卡点",
+          "icon": "bolt",
+          "variant": "elevated",
+          "noImage": true,
+          "size": 182,
+          "size2": 132,
+          "fill": "secondaryContainer",
+          "action": {
+            "to": "s6-generating",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "s5-social",
+          "kind": "card",
+          "label": "快节奏种草",
+          "supporting": "快切节奏 · 高饱和 · 大号字幕",
+          "icon": "local_fire_department",
+          "variant": "filled",
+          "noImage": true,
+          "size": 182,
+          "size2": 132,
+          "action": {
+            "to": "s6-generating",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-style-row-3",
+      "x": 3460,
+      "y": 480,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-premium",
+          "kind": "card",
+          "label": "高端质感",
+          "supporting": "缓慢环绕 · 暗调轮廓光 · 克制排版",
+          "icon": "diamond",
+          "variant": "filled",
+          "noImage": true,
+          "size": 182,
+          "size2": 132,
+          "action": {
+            "to": "s6-generating",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "s5-demo",
+          "kind": "card",
+          "label": "功能演示",
+          "supporting": "固定机位 · 局部特写 · 步骤字幕",
+          "icon": "play_circle",
+          "variant": "filled",
+          "noImage": true,
+          "size": 182,
+          "size2": 132,
+          "action": {
+            "to": "s6-generating",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-selected",
+      "x": 3460,
+      "y": 634,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-selected-text",
+          "kind": "text",
+          "label": "已选择：科技动效",
+          "icon": null,
+          "variant": "filled",
+          "size": 16,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s5-action",
+      "x": 3460,
+      "y": 694,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-generate-button",
+          "kind": "button",
+          "label": "使用此风格生成 30 秒视频",
+          "icon": "movie",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s6-generating",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-credit",
+      "x": 3460,
+      "y": 774,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s5-credit-text",
+          "kind": "text",
+          "label": "按分辨率档位 × 时长计费 · 选择风格不扣费",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-bar",
+      "x": 3936,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 正在生成",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-progress",
+      "x": 3952,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-step",
+          "kind": "text",
+          "label": "第 6 步 / 共 6 步 · 生成 30 秒成片",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-heading",
+      "x": 3952,
+      "y": 142,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-heading-text",
+          "kind": "text",
+          "label": "正在生成 30 秒宣传视频",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-loader",
+      "x": 3952,
+      "y": 210,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-progress-bar",
+          "kind": "linearProgress",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "wavy": true
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-preview",
+      "x": 3952,
+      "y": 274,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-camera",
+          "kind": "camera",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "size": 380,
+          "size2": 274
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-info",
+      "x": 3952,
+      "y": 582,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-info-card",
+          "kind": "card",
+          "label": "预计需要 1–6 分钟",
+          "supporting": "可以离开此页面，完成后会自动通知你。核对期间不会重复扣费。",
+          "icon": "schedule",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 108
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-fallback",
+      "x": 3952,
+      "y": 714,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-fallback-text",
+          "kind": "text",
+          "label": "主路径失败 2 次后将自动切换分镜生成。",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s6-generating-action",
+      "x": 3952,
+      "y": 774,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-generating-wait-button",
+          "kind": "button",
+          "label": "后台等待",
+          "icon": "schedule",
+          "variant": "outlined",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-bar",
+      "x": 4428,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 成片预览",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "s5-style",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-progress",
+      "x": 4444,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-step",
+          "kind": "text",
+          "label": "第 6 步 / 共 6 步 · 预览成片",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-heading",
+      "x": 4444,
+      "y": 138,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-heading-text",
+          "kind": "text",
+          "label": "预览并标记问题片段",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-player",
+      "x": 4444,
+      "y": 182,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-camera",
+          "kind": "camera",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "size": 380,
+          "size2": 260
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-time",
+      "x": 4444,
+      "y": 458,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-time-text",
+          "kind": "text",
+          "label": "00:12 / 00:30 · 16:9",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-timeline",
+      "x": 4444,
+      "y": 498,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-progress-bar",
+          "kind": "linearProgress",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-segment",
+      "x": 4444,
+      "y": 540,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-segment-chip",
+          "kind": "chip",
+          "label": "问题片段 00:12–00:18",
+          "icon": "edit",
+          "variant": "tonal"
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-hint",
+      "x": 4444,
+      "y": 590,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-hint-text",
+          "kind": "text",
+          "label": "拖动时间轴标记问题片段起止时间。",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-regenerate",
+      "x": 4444,
+      "y": 636,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-regenerate-button",
+          "kind": "button",
+          "label": "重生成所选片段",
+          "icon": "refresh",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s6-preview",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-style",
+      "x": 4444,
+      "y": 708,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-style-button",
+          "kind": "button",
+          "label": "换一个风格重生成",
+          "icon": "palette",
+          "variant": "outlined",
+          "size": 380,
+          "action": {
+            "to": "s5-style",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-confirm",
+      "x": 4444,
+      "y": 780,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-confirm-button",
+          "kind": "button",
+          "label": "确认成片并下载",
+          "icon": "download",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "s6-delivery",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-preview-credit",
+      "x": 4444,
+      "y": 852,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-preview-credit-text",
+          "kind": "text",
+          "label": "片段按时长计费 · 换风格按新风格重新计费",
+          "icon": null,
+          "variant": "filled",
+          "size": 12
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-bar",
+      "x": 4920,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-delivery-title",
+          "kind": "topAppBar",
+          "label": "ProductReel · 下载成片",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-progress",
+      "x": 4936,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-delivery-step",
+          "kind": "text",
+          "label": "第 6 步 / 共 6 步 · 成片已交付",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-heading",
+      "x": 4936,
+      "y": 142,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-delivery-heading-text",
+          "kind": "text",
+          "label": "你的成片已准备好",
+          "icon": null,
+          "variant": "filled",
+          "size": 24,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-files",
+      "x": 4936,
+      "y": 194,
+      "axis": "y",
+      "items": [
+        {
+          "id": "s6-delivery-16x9",
+          "kind": "listItem",
+          "label": "16:9 横版 MP4",
+          "supporting": "30 秒 · 适合官网和详情页",
+          "icon": "movie",
+          "icon2": "download",
+          "variant": "filled"
+        },
+        {
+          "id": "s6-delivery-9x16",
+          "kind": "listItem",
+          "label": "9:16 竖版 MP4",
+          "supporting": "30 秒 · 适合短视频平台",
+          "icon": "smartphone",
+          "icon2": "download",
+          "variant": "filled"
+        },
+        {
+          "id": "s6-delivery-cover",
+          "kind": "listItem",
+          "label": "封面帧",
+          "supporting": "JPG 图片",
+          "icon": "image",
+          "icon2": "download",
+          "variant": "filled"
+        },
+        {
+          "id": "s6-delivery-subtitle",
+          "kind": "listItem",
+          "label": "字幕文件",
+          "supporting": "SRT · 内容来自已确认卖点",
+          "icon": "subtitles",
+          "icon2": "download",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-info",
+      "x": 4936,
+      "y": 506,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-delivery-info-card",
+          "kind": "card",
+          "label": "交付说明",
+          "supporting": "双版本 MP4、封面帧和字幕文件均可下载。本次由分镜 Fallback 完整交付。",
+          "icon": "inventory_2",
+          "variant": "filled",
+          "noImage": true,
+          "size": 380,
+          "size2": 118
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-download",
+      "x": 4936,
+      "y": 676,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-delivery-download-button",
+          "kind": "button",
+          "label": "下载全部文件",
+          "icon": "download",
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-done",
+      "x": 4936,
+      "y": 748,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-delivery-done-button",
+          "kind": "button",
+          "label": "完成",
+          "icon": "check",
+          "variant": "outlined",
+          "size": 380,
+          "action": {
+            "to": "upload",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-delivery-thanks",
+      "x": 4936,
+      "y": 836,
+      "axis": "x",
+      "items": [
+        {
+          "id": "s6-delivery-thanks-text",
+          "kind": "text",
+          "label": "感谢使用 ProductReel",
+          "icon": null,
+          "variant": "filled",
+          "size": 14
+        }
+      ]
+    }
+  ]
+}

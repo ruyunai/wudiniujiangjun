@@ -1,0 +1,19 @@
+{
+  "name": "productreel-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "sharp": "^0.34.5"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "reset-admin-password": "node scripts/reset-admin-password.mjs",
+    "restore-backup": "node scripts/restore-backup.mjs"
+  }
+}
