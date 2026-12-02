@@ -246,6 +246,17 @@ export const DEFAULT_STYLES = [
 
 export const PROVIDER_SEEDS = [
   {
+    line_id: 'line_workbuddy_vision',
+    name: 'WorkBuddy 云服务 · 视觉大模型（免密钥）',
+    capability: 'vision',
+    provider: 'workbuddy',
+    base_url: 'https://productreel-video.app.workbuddy.host',
+    model_id: 'auto',
+    priority: 5,
+    env_key: '',
+    config: { temperature: 0.2, max_tokens: 4096, json_mode: true, vision_max_side: 1024 },
+  },
+  {
     line_id: 'line_sf_vision_primary',
     name: '硅基流动 · Qwen3-VL-32B（主力）',
     capability: 'vision',

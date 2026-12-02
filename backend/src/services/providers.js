@@ -227,11 +227,12 @@ export async function runWithLines(capability, callFn) {
   const retriesPerLine = Number(getSetting('call_retries_per_line')) || 0;
   let lastError = null;
   for (const line of lines) {
-    if (!line.api_key_cipher) {
+    const keyless = line.provider === 'workbuddy';
+    if (!keyless && !line.api_key_cipher) {
       lastError = new HttpError(503, 'MODEL_LINE_NOT_CONFIGURED', `线路「${line.name}」未配置 API Key`);
       continue;
     }
-    const apiKey = decryptSecret(line.api_key_cipher);
+    const apiKey = keyless ? '' : decryptSecret(line.api_key_cipher);
     let attempt = 0;
     while (attempt <= retriesPerLine) {
       attempt += 1;

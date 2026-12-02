@@ -128,7 +128,10 @@ function clearAuth() {
 
 async function api(path, { method = 'GET', body, formData = null } = {}) {
   const headers = {};
-  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  if (state.token) {
+    // 分享网关会改写 Authorization，用自定义头透传应用登录态。
+    headers['X-App-Token'] = state.token;
+  }
   if (body !== undefined && !formData) headers['Content-Type'] = 'application/json';
   const response = await fetch(`/v1${path}`, {
     method,

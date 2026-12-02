@@ -76,7 +76,10 @@ function ledgerTypeLabel(type) {
 }
 
 const PROTOCOL_OPTIONS = {
-  vision: [{ value: 'openai_chat', label: 'OpenAI 兼容对话（/v1/chat/completions）' }],
+  vision: [
+    { value: 'openai_chat', label: 'OpenAI 兼容对话（/v1/chat/completions）' },
+    { value: 'workbuddy', label: 'WorkBuddy 云服务（免密钥，视觉大模型）' },
+  ],
   image_edit: [
     { value: 'siliconflow', label: '硅基流动图片协议（image / image2 / image3）' },
     { value: 'minimax', label: 'MiniMax 图片编辑协议（/v1/images/edits）' },
@@ -85,6 +88,7 @@ const PROTOCOL_OPTIONS = {
 };
 
 function protocolLabel(line) {
+  if (line.capability === 'vision' && line.provider === 'workbuddy') return 'WorkBuddy 云服务（免密钥）';
   if (line.capability === 'vision') return 'OpenAI 兼容对话';
   const option = (PROTOCOL_OPTIONS[line.capability] || []).find((item) => item.value === line.provider);
   return option ? option.label : line.provider;
@@ -113,7 +117,10 @@ function toast(message, type = '') {
 
 async function api(path, { method = 'GET', body } = {}) {
   const headers = {};
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (token) {
+    // 分享网关会改写 Authorization，用自定义头透传应用登录态。
+    headers['X-App-Token'] = token;
+  }
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const response = await fetch(`/v1${path}`, {
     method,

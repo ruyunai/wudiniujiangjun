@@ -1,8 +1,20 @@
 node_modules/
 backend/node_modules/
+
+# 生产数据与资产：含 SQLite 数据库、加密密钥材料 app.secret、用户上传与生成文件
 backend/data/
 backend/storage/
+
+# 日志
 *.log
+
+# WorkBuddy 本地工具元数据：应用清单、工作日志、应用卡片标记（非项目源码）
+.workbuddy/
+*.genie
+
+# 缓存与临时
 .cache/
 vibe_images/
 *.url
+.DS_Store
+Thumbs.db

@@ -21,6 +21,7 @@ import {
   sessionsForUser,
 } from './sessionData.js';
 import { sanitizeProductInfo } from './stageExecutors.js';
+import { syncDeliveryToCloud } from './cloudSync.js';
 
 const PROMPT_STAGE = {
   S1: 'S1_SEMANTIC',
@@ -467,6 +468,19 @@ export function confirmStage(user, sessionId, stage, body) {
       userId: user.user_id,
       sessionId,
       payload: { total_credits_consumed: totalCredits.total, path: snapshot.payload.path },
+    });
+    // 云端交付记录同步：异步执行，失败不影响本地交付结果。
+    const s5 = getConfirmedSnapshot(sessionId, 'S5', null);
+    const s4 = getConfirmedSnapshot(sessionId, 'S4', null);
+    setImmediate(() => {
+      syncDeliveryToCloud({
+        sessionId,
+        userId: user.user_id,
+        styleId: s5?.payload?.style_id,
+        resolution: s5?.payload?.resolution,
+        creditsConsumed: totalCredits.total,
+        productName: s4?.payload?.product_info?.product_name,
+      }).catch(() => {});
     });
     return { snapshot, session: getSession(sessionId) };
   }

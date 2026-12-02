@@ -30,6 +30,7 @@ import { allSettings, setSetting } from '../services/settings.js';
 import { runReconciliation, reconciliationSummary } from '../services/reconcile.js';
 import { recentEvents, logEvent } from '../services/events.js';
 import { SETTINGS_DEFAULTS } from '../defaults.js';
+import { listCloudDeliveries } from '../services/cloudSync.js';
 
 const router = express.Router();
 router.use(requireAuth, requireAdmin);
@@ -386,6 +387,16 @@ router.get('/reconciliation', (req, res) => {
 
 router.get('/audit', (req, res) => {
   res.json({ events: recentEvents(Math.min(Number(req.query.limit) || 100, 300), req.query.type || null) });
+});
+
+// 云服务：读取同步到云端的交付记录（对账与连通性验证）
+router.get('/cloud/deliveries', async (req, res) => {
+  try {
+    const deliveries = await listCloudDeliveries(req.query.limit);
+    res.json({ ok: true, source: 'workbuddy-cloud', deliveries });
+  } catch (error) {
+    res.status(502).json({ code: 'CLOUD_READ_FAILED', message: String(error?.message || '云端读取失败').slice(0, 300) });
+  }
 });
 
 export default router;

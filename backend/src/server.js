@@ -1,6 +1,10 @@
 import express from 'express';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
 import { PORT, HOST, FRONTEND_DIR, ADMIN_DIR, APP_VERSION } from './config.js';
+import { publicCloudInfo } from './cloudConfig.js';
+import { cloudListModels, cloudChatText } from './services/cloudClient.js';
+import { listCloudDeliveries } from './services/cloudSync.js';
 import { db } from './db.js';
 import { errorHandler } from './lib/http.js';
 import authRoutes from './routes/auth.js';
@@ -27,13 +31,69 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/v1/health', (req, res) => {
+function probeBinary(binary) {
+  return new Promise((resolve) => {
+    execFile(binary, ['-version'], { timeout: 5000 }, (error, stdout) => {
+      if (error) {
+        resolve({ available: false, error: String(error.message || error).slice(0, 200) });
+        return;
+      }
+      const firstLine = String(stdout || '').split('\n')[0] || '';
+      resolve({ available: true, version: firstLine.slice(0, 160) });
+    });
+  });
+}
+
+let binariesProbe = null;
+function getBinaries() {
+  if (!binariesProbe) {
+    binariesProbe = Promise.all([probeBinary('ffmpeg'), probeBinary('ffprobe')]).then(
+      ([ffmpeg, ffprobe]) => ({ ffmpeg, ffprobe }),
+    );
+  }
+  return binariesProbe;
+}
+
+app.get('/v1/health', async (req, res) => {
+  const binaries = await getBinaries();
   res.json({
     ok: true,
     version: APP_VERSION,
     uptime_seconds: Math.round(process.uptime()),
     server_time: new Date().toISOString(),
+    binaries,
+    cloud: publicCloudInfo(),
   });
+});
+
+// 云服务连通性自检：由沙箱分享码网关保护，供部署后验证云端调用链。
+app.get('/v1/cloud/verify', async (req, res) => {
+  const result = { ok: true, cloud: publicCloudInfo(), checks: {} };
+  try {
+    const ids = await cloudListModels();
+    result.checks.models = { ok: ids.length > 0, count: ids.length };
+  } catch (error) {
+    result.checks.models = { ok: false, error: String(error?.message || error).slice(0, 200) };
+  }
+  try {
+    const rows = await listCloudDeliveries(5);
+    result.checks.database = { ok: true, count: rows.length };
+  } catch (error) {
+    result.checks.database = { ok: false, error: String(error?.message || error).slice(0, 200) };
+  }
+  try {
+    const text = await cloudChatText({
+      system: '只回复 JSON。',
+      userText: '回复 {"ok":true}',
+      model: 'auto',
+      timeoutMs: 60000,
+    });
+    result.checks.llm = { ok: Boolean(text && text.includes('ok')), chars: text.length };
+  } catch (error) {
+    result.checks.llm = { ok: false, error: String(error?.message || error).slice(0, 200) };
+  }
+  result.ok = Object.values(result.checks).every((item) => item.ok);
+  res.status(result.ok ? 200 : 502).json(result);
 });
 
 app.use('/v1/auth', authRoutes);

@@ -7,6 +7,7 @@
     "node": ">=22.5"
   },
   "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655",
     "express": "^5.1.0",
     "multer": "^2.0.2",
     "sharp": "^0.34.5"

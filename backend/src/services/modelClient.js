@@ -1,6 +1,7 @@
 import { downloadToBuffer, mimeFromFormat, verifyImageBuffer } from './imaging.js';
 import { getSetting } from './settings.js';
 import { sleep } from '../lib/http.js';
+import { cloudChatText, cloudListModels } from './cloudClient.js';
 
 export class UpstreamError extends Error {
   constructor(kind, message, { status = 0, taskId = null } = {}) {
@@ -106,6 +107,22 @@ function extractChatText(data) {
 
 export async function chatJson({ line, apiKey, system, userText, images = [], timeoutMs }) {
   const config = line.config || {};
+
+  // WorkBuddy 云服务线路：免密钥，走 SDK（模型列表由云端目录提供）。
+  if (line.provider === 'workbuddy') {
+    try {
+      return await cloudChatText({
+        system,
+        userText,
+        images,
+        model: line.model_id || 'auto',
+        timeoutMs: timeoutMs || 120000,
+      });
+    } catch (error) {
+      throw new UpstreamError(error.kind || 'server', error.message, { status: error.status || 0 });
+    }
+  }
+
   const content = [{ type: 'text', text: userText }];
   for (const imageUrl of images) {
     content.push({ type: 'image_url', image_url: { url: imageUrl } });
@@ -279,6 +296,15 @@ export async function waitVideo({
 }
 
 export async function probeLine(line, apiKey) {
+  if (line.provider === 'workbuddy') {
+    const ids = await cloudListModels();
+    const wanted = String(line.model_id || 'auto');
+    const autoAvailable = ids.includes('auto') || ids.length > 0;
+    if (wanted !== 'auto' && !ids.includes(wanted) && !autoAvailable) {
+      throw new UpstreamError('invalid_request', `云端模型 ${wanted} 不在可用列表中`);
+    }
+    return { ok: true, detail: `WorkBuddy 云服务连通，模型 ${wanted} 可用（免密钥）` };
+  }
   if (line.capability === 'vision') {
     const text = await chatJson({
       line,
